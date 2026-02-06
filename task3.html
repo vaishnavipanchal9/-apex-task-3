@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+    }
+
+    .quiz-box {
+      width: 50%;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      margin-top: 50px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #nextBtn {
+      background: green;
+    }
+
+    #nextBtn:hover {
+      background: darkgreen;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .quiz-box {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-box">
+    <h2 id="question">Question will appear here</h2>
+
+    <div id="answerButtons"></div>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+
+    <h3 id="scoreText"></h3>
+  </div>
+
+  <script>
+    // Quiz Questions
+    let questions = [
+      {
+        question: "What is the capital of India?",
+        answers: [
+          { text: "Delhi", correct: true },
+          { text: "Mumbai", correct: false },
+          { text: "Chennai", correct: false },
+          { text: "Hyderabad", correct: false }
+        ]
+      },
+      {
+        question: "Which language is used for web pages?",
+        answers: [
+          { text: "Python", correct: false },
+          { text: "HTML", correct: true },
+          { text: "C", correct: false },
+          { text: "Java", correct: false }
+        ]
+      },
+      {
+        question: "Which is a styling language?",
+        answers: [
+          { text: "CSS", correct: true },
+          { text: "SQL", correct: false },
+          { text: "C++", correct: false },
+          { text: "PHP", correct: false }
+        ]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    let questionElement = document.getElementById("question");
+    let answerButtons = document.getElementById("answerButtons");
+    let scoreText = document.getElementById("scoreText");
+
+    // Start Quiz
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      showQuestion();
+    }
+
+    // Show Question
+    function showQuestion() {
+      answerButtons.innerHTML = "";
+      scoreText.innerHTML = "";
+
+      let currentQuestion = questions[currentQuestionIndex];
+      questionElement.innerHTML = currentQuestion.question;
+
+      currentQuestion.answers.forEach(answer => {
+        let btn = document.createElement("button");
+        btn.innerHTML = answer.text;
+        btn.onclick = () => selectAnswer(answer.correct);
+        answerButtons.appendChild(btn);
+      });
+    }
+
+    // Select Answer
+    function selectAnswer(correct) {
+      if (correct) {
+        score++;
+        alert("✅ Correct Answer!");
+      } else {
+        alert("❌ Wrong Answer!");
+      }
+    }
+
+    // Next Question
+    function nextQuestion() {
+      currentQuestionIndex++;
+
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        questionElement.innerHTML = "🎉 Quiz Finished!";
+        answerButtons.innerHTML = "";
+        scoreText.innerHTML = "Your Score: " + score + " / " + questions.length;
+      }
+    }
+
+    startQuiz();
+  </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Carousel</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f2f2f2;
+    }
+
+    h2 {
+      margin-top: 20px;
+    }
+
+    /* Carousel Box */
+    .carousel {
+      width: 60%;
+      margin: auto;
+      margin-top: 30px;
+      position: relative;
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 350px;
+      border-radius: 15px;
+    }
+
+    /* Buttons */
+    button {
+      padding: 10px 20px;
+      margin: 15px;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .carousel {
+        width: 90%;
+      }
+
+      .carousel img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>🌟 Image Carousel using JavaScript</h2>
+
+  <div class="carousel">
+    <img id="carouselImage" src="https://picsum.photos/id/1015/600/350" alt="carousel">
+  </div>
+
+  <button onclick="prevImage()">⬅ Previous</button>
+  <button onclick="nextImage()">Next ➡</button>
+
+  <script>
+    // Image List
+    let images = [
+      "https://picsum.photos/id/1015/600/350",
+      "https://picsum.photos/id/1016/600/350",
+      "https://picsum.photos/id/1020/600/350",
+      "https://picsum.photos/id/1024/600/350"
+    ];
+
+    let index = 0;
+
+    // Next Image Function
+    function nextImage() {
+      index++;
+      if (index >= images.length) {
+        index = 0;
+      }
+      document.getElementById("carouselImage").src = images[index];
+    }
+
+    // Previous Image Function
+    function prevImage() {
+      index--;
+      if (index < 0) {
+        index = images.length - 1;
+      }
+      document.getElementById("carouselImage").src = images[index];
+    }
+  </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joke Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+    }
+
+    .container {
+      width: 50%;
+      margin: auto;
+      margin-top: 100px;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    #joke {
+      font-size: 18px;
+      margin: 20px 0;
+      color: darkblue;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>😂 Random Joke Generator</h2>
+
+    <p id="joke">Click the button to get a joke!</p>
+
+    <button onclick="getJoke()">Get Joke</button>
+  </div>
+
+  <script>
+    // Function to Fetch Joke from API
+    function getJoke() {
+      fetch("https://official-joke-api.appspot.com/random_joke")
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById("joke").innerHTML =
+            data.setup + "<br><br>👉 " + data.punchline;
+        })
+        .catch(error => {
+          document.getElementById("joke").innerHTML =
+            "❌ Error fetching joke. Try again!";
+        });
+    }
+  </script>
+
+</body>
+</html>
+
